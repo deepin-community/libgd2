@@ -1,0 +1,48 @@
+From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+Date: Tue, 10 Nov 2026 11:33:15 +0100
+Subject: Do not write uninitialized memory into the TIFF colour map
+
+tiffWriter() allocated the three colour maps of a palette image with
+gdMalloc() and filled in only the first colorsTotal entries, but libtiff
+writes all 2^BitsPerSample entries of each map to the file.  For any
+palette image with fewer colours than that, uninitialized heap memory
+ended up in the written TIFF.
+
+Allocate the maps zeroed, and with the size libtiff actually expects
+(2^BitsPerSample entries of uint16_t) instead of 3 * 2^BitsPerSample
+bytes.
+
+Found by running tiff/tiff_dpi and tiff/tiff_im2im under valgrind
+("Syscall param write(buf) points to uninitialised byte(s)").
+
+Forwarded: no
+---
+ src/gd_tiff.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/gd_tiff.c b/src/gd_tiff.c
+index 7f72b61..0c4151e 100644
+--- a/src/gd_tiff.c
++++ b/src/gd_tiff.c
+@@ -292,18 +292,18 @@ void tiffWriter(gdImagePtr image, gdIOCtx *out, int bitDepth)
+ 
+ 	/* build the color map for 8 bit images */
+ 	if(bitDepth != 24) {
+-		colorMapRed   = (uint16_t *) gdMalloc(3 * (1 << bitsPerSample));
++		colorMapRed   = (uint16_t *) gdCalloc(1 << bitsPerSample, sizeof(uint16_t));
+ 		if (!colorMapRed) {
+ 			gdFree(th);
+ 			return;
+ 		}
+-		colorMapGreen = (uint16_t *) gdMalloc(3 * (1 << bitsPerSample));
++		colorMapGreen = (uint16_t *) gdCalloc(1 << bitsPerSample, sizeof(uint16_t));
+ 		if (!colorMapGreen) {
+ 			gdFree(colorMapRed);
+ 			gdFree(th);
+ 			return;
+ 		}
+-		colorMapBlue  = (uint16_t *) gdMalloc(3 *  (1 << bitsPerSample));
++		colorMapBlue  = (uint16_t *) gdCalloc(1 << bitsPerSample, sizeof(uint16_t));
+ 		if (!colorMapBlue) {
+ 			gdFree(colorMapRed);
+ 			gdFree(colorMapGreen);
