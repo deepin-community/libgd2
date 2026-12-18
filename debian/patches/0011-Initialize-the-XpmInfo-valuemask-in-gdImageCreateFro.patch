@@ -1,0 +1,31 @@
+From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+Date: Tue, 10 Nov 2026 11:33:15 +0100
+Subject: Initialize the XpmInfo valuemask in gdImageCreateFromXpm()
+
+XpmInfo.valuemask tells XpmReadFileToXpmImage() which optional parts of
+the file (comments, extensions) the caller wants back, and
+XpmFreeXpmInfo() consults it again when freeing them.  It was passed in
+uninitialized, so libXpm branched on whatever happened to be on the
+stack.
+
+Found by running the xpm tests under valgrind ("Conditional jump or
+move depends on uninitialised value(s)" in XpmReadFileToXpmImage and
+XpmFreeXpmInfo).
+
+Forwarded: no
+---
+ src/gdxpm.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/gdxpm.c b/src/gdxpm.c
+index 4ac8466..7649e5e 100644
+--- a/src/gdxpm.c
++++ b/src/gdxpm.c
+@@ -85,6 +85,7 @@ BGD_DECLARE(gdImagePtr) gdImageCreateFromXpm(char *filename)
+ 	int *colors;
+ 	int ret;
+ 
++	info.valuemask = 0;
+ 	ret = XpmReadFileToXpmImage(filename, &image, &info);
+ 	if(ret != XpmSuccess) {
+ 		return 0;

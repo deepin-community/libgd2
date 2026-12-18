@@ -1,0 +1,35 @@
+From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+Date: Tue, 10 Nov 2026 11:33:15 +0100
+Subject: tests: fix the temporary directory check in gdTestIsDir()
+
+The lstat() failure branch was missing its return statement, so the
+S_ISDIR() check that follows became its body.  gdTestIsDir() therefore
+returned 0 for every path that exists and looked at an uninitialized
+struct stat for every path that does not.
+
+The function is only reached when neither TMPDIR nor TMP is set, as is
+the case under autopkgtest, and it then made every test that needs a
+temporary file exit with "tmpdir failed to be used or initialized
+(/tmp)".
+
+Upstream master has an equivalent fix, but it only came in as part of
+the merge commit efffd21c3692df73ebaa146823386a2db057c125 and cannot be
+cherry-picked.
+
+Forwarded: not-needed
+---
+ tests/gdtest/gdtest.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tests/gdtest/gdtest.c b/tests/gdtest/gdtest.c
+index 4150238..433a958 100644
+--- a/tests/gdtest/gdtest.c
++++ b/tests/gdtest/gdtest.c
+@@ -95,6 +95,7 @@ int gdTestIsDir(char *path) {
+ #else
+ 	struct stat st;
+ 	if (lstat(path, &st) != 0)
++		return 0;
+ 
+ 	if (S_ISDIR(st.st_mode))
+ 		return 1;
