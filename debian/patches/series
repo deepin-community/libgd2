@@ -3,4 +3,11 @@
 0003-tests-make-a-little-change-for-autopkgtest.patch
 0004-Revert-upstream-318-fix-to-fix-the-PHP-5.6-8.0-FTBFS.patch
 0005-Fix-847-enable-back-GD_BICUBIC-interpolation-methods.patch
-CVE-2026-9672.patch
+0006-libgd-patch-for-CVE-2026-9672.patch
+0007-Fix-810-Wrong-image-freed-src_cloned-should-be-freed.patch
+0008-Fix-fix-for-320-929.patch
+0009-tests-fix-the-temporary-directory-check-in-gdTestIsD.patch
+0010-788-fix-bug-in-HEIF-usage-stride-is-require-801.patch
+0011-Initialize-the-XpmInfo-valuemask-in-gdImageCreateFro.patch
+0012-Do-not-write-uninitialized-memory-into-the-TIFF-colo.patch
+0013-Fix-831-gdImageAvif-memory-leak.patch

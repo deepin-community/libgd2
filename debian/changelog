@@ -1,14 +1,36 @@
-libgd2 (2.3.3-13deepin2) unstable; urgency=medium
+libgd2 (2.3.3-14~deb13u3) trixie-security; urgency=high
 
-  * Rebuild with LTO enabled (dpkg vendor feature optimize/lto).
+  * Add upstream patch to fix memory leaks in AVIF reading and writing
+    (Closes: #1153907)
 
- -- tunaichao <tunaichao@uniontech.com>  Fri, 11 Sep 2026 15:59:29 +0800
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 18 Nov 2026 10:46:43 +0100
 
-libgd2 (2.3.3-13deepin1) unstable; urgency=medium
+libgd2 (2.3.3-14~deb13u2) trixie-security; urgency=high
 
-  * fix(cve): CVE-2026-9672
+  * Add upstream patch to fix use-after-free when rotating palette images
+    by 180 degrees
+  * Add upstream patch to fix crash when rotating palette images with
+    nearest neighbour
+  * Add the missing hunk to the CVE-2026-9672 patch
+  * Add patch to not write uninitialized memory into the TIFF colour map
+  * Add patch to fix the temporary directory check in the test helper
+  * Add upstream patch to fix HEIF reading and writing with current
+    libheif
+  * Add patch to initialize the XpmInfo valuemask in
+    gdImageCreateFromXpm()
+  * Fix the here-document in debian/tests/tools-test for dash
+  * Test webpng and gdcmpgif in debian/tests/tools-test
+  * Skip the gd and gd2 converters in tools-test when libgd is built
+    without them
 
- -- deepin-ci-robot <packages@deepin.org>  Sat, 01 Aug 2026 23:12:39 +0800
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 10 Nov 2026 10:28:09 +0100
+
+libgd2 (2.3.3-14~deb13u1) trixie-security; urgency=high
+
+  * Change the homepage to https://libgd.github.io (Closes: #1143151)
+  * libgd patch for CVE-2026-9672
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 31 Jul 2026 07:23:31 +0200
 
 libgd2 (2.3.3-13) unstable; urgency=medium
 

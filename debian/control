@@ -19,7 +19,7 @@ Build-Depends: debhelper (>= 10),
 Vcs-Git: https://salsa.debian.org/debian/libgd2.git
 Vcs-Browser: https://salsa.debian.org/debian/libgd2
 Standards-Version: 3.9.3
-Homepage: http://www.libgd.org/
+Homepage: https://libgd.github.io/
 
 Package: libgd-tools
 Architecture: any
